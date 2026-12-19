@@ -257,11 +257,16 @@
 
     whatsappButton.addEventListener('click', function () {
 
-      // إشارة بدء رحلة الشراء
+      // إشارة بدء رحلة الشراء - نفس صيغة الحساب الثاني
       ttq.track('InitiateCheckout', {
-        content_id: 'aura-whatsapp',
+        value: 1,
+        currency: 'ILS',
         content_type: 'product',
-        quantity: 1
+        contents: [{
+          content_id: 'aura-whatsapp',
+          content_type: 'product',
+          quantity: 1
+        }]
       });
 
       // تسجيل التواصل
