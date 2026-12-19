@@ -7,10 +7,10 @@
   <title>💄AURA Cosmetics 💄</title>
   <meta name="description" content="AURA Cosmetics للعطور ومستحضرات التجميل">
 
-  <link rel="preload" as="image" href="aura-cosmetics-fast.webp">
-
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -122,7 +122,6 @@
 
       ttq.load = function (e, n) {
         var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
-        var o = n && n.partner;
 
         ttq._i = ttq._i || {};
         ttq._i[e] = [];
@@ -155,14 +154,7 @@
   <main class="container">
 
     <div class="hero">
-      <img
-        src="aura-cosmetics-fast.webp"
-        alt="AURA Cosmetics"
-        width="1536"
-        height="1024"
-        fetchpriority="high"
-        decoding="async"
-      >
+      <img src="cosmetics-fast.webp" alt="AURA Cosmetics">
     </div>
 
     <h1>💄AURA Cosmetics 💄</h1>
@@ -184,7 +176,7 @@
       تواصل معنا عبر واتساب
     </a>
 
-    <footer>AURA COSMETICS ©️ 2026</footer>
+    <footer>AURA COSMETICS © 2026</footer>
 
   </main>
 
@@ -200,17 +192,20 @@
     // 2. قياس سرعة تحميل الصفحة
     window.addEventListener('load', function () {
       setTimeout(function () {
+
         var nav = performance.getEntriesByType('navigation')[0];
 
         if (nav && nav.loadEventEnd > 0) {
+
           var loadTime = Math.round(nav.loadEventEnd);
 
           ttq.track('PageLoadTime', {
             content_id: 'landing',
-            
             load_time_ms: loadTime
           });
+
         }
+
       }, 0);
     });
 
@@ -218,6 +213,7 @@
     var scrollTracked = false;
 
     window.addEventListener('scroll', function () {
+
       if (scrollTracked) return;
 
       var scrollable =
@@ -229,26 +225,33 @@
         (window.scrollY / scrollable) * 100;
 
       if (percentage >= 50) {
+
         scrollTracked = true;
 
         ttq.track('ScrollDepth50', {
           content_id: 'aura-landing',
           percentage: 50
         });
+
       }
+
     }, { passive: true });
 
     // 4. تسجيل البقاء 30 ثانية
     setTimeout(function () {
+
       if (document.visibilityState === 'visible') {
+
         ttq.track('Stay30Seconds', {
           content_id: 'aura-landing',
           duration: 30
         });
+
       }
+
     }, 30000);
 
-    // 5. تسجيل الضغط على زر واتساب والتواصل
+    // 5. تسجيل الضغط على زر واتساب
     var whatsappButton =
       document.getElementById('whatsappButton');
 
