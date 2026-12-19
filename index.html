@@ -257,7 +257,7 @@
 
     whatsappButton.addEventListener('click', function () {
 
-      // إشارة بدء رحلة الشراء - نفس صيغة الحساب الثاني
+      // حدث بدء رحلة الشراء - بنفس صيغة الحساب الثاني
       ttq.track('InitiateCheckout', {
         value: 1,
         currency: 'ILS',
@@ -269,13 +269,13 @@
         }]
       });
 
-      // تسجيل التواصل
+      // حدث التواصل
       ttq.track('Contact', {
         content_id: 'aura-whatsapp',
         contact_method: 'WhatsApp'
       });
 
-      // تسجيل الضغط على الزر
+      // حدث الضغط على الزر
       ttq.track('ClickButton', {
         content_id: 'aura-whatsapp',
         button_name: 'WhatsApp'
