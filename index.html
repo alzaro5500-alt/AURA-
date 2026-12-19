@@ -176,7 +176,7 @@
       تواصل معنا عبر واتساب
     </a>
 
-    <footer>AURA COSMETICS © 2026</footer>
+    <footer>AURA COSMETICS ©️ 2026</footer>
 
   </main>
 
@@ -257,14 +257,23 @@
 
     whatsappButton.addEventListener('click', function () {
 
-      ttq.track('ClickButton', {
+      // إشارة بدء رحلة الشراء
+      ttq.track('InitiateCheckout', {
         content_id: 'aura-whatsapp',
-        button_name: 'WhatsApp'
+        content_type: 'product',
+        quantity: 1
       });
 
+      // تسجيل التواصل
       ttq.track('Contact', {
         content_id: 'aura-whatsapp',
         contact_method: 'WhatsApp'
+      });
+
+      // تسجيل الضغط على الزر
+      ttq.track('ClickButton', {
+        content_id: 'aura-whatsapp',
+        button_name: 'WhatsApp'
       });
 
     });
